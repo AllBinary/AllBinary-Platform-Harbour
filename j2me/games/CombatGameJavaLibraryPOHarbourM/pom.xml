@@ -1,0 +1,142 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.allbinary</groupId>
+  <artifactId>CombatGameJavaLibraryPOMHarbour</artifactId>
+  <packaging>pom</packaging>
+  <!-- AllBinary Platform Version Start -->
+  <version>1.0.0-SNAPSHOT</version>
+  <!-- AllBinary Platform Version End -->
+
+  <name>CombatGameJavaLibraryPOMHarbour</name>
+  <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+
+        <!--
+
+        -->
+
+        <module>../../games/TickableJavaLibraryHarbourM</module>
+
+        <module>../../games/CommonHeadsUpDisplayLibraryHarbourM</module>
+
+        <module>../../../physics/MovementJavaLibraryHarbourM</module>
+        <!--        -->
+        <module>../../games/PartsJavaLibraryHarbourM</module>
+        <module>../../games/PickupGameJavaLibraryHarbourM</module>
+
+        <module>../../../allbinary_src/licensing/HardCodedLicenseInitInfoJavaLibraryHarbourM</module>
+        <module>../../../allbinary_src/licensing/FileLicenseInitInfoJavaLibraryHarbourM</module>
+        <module>../../../allbinary_src/licensing/ClientInfoLicensingJavaLibraryHarbourM</module>
+
+        <module>../../games/licensing/PartnerJ2MEJavaLibraryHarbourM</module>
+        <!--<module>../../games/licensing/PartnerHTMLJavaLibraryHarbourM</module>-->
+        <!--<module>../../games/licensing/PartnerAndroidJavaLibraryHarbourM</module>-->
+        <module>../../games/licensing/NoGameLicensingJavaLibraryHarbourM</module>
+        <module>../../games/licensing/GameLicensingOnlyDemoJavaLibraryHarbourM</module>
+        <!--<module>../../games/licensing/GameLicensingOnlyNormalJavaLibraryHarbourM</module>-->
+        <module>../../games/licensing/GameLicensingBaseJavaLibraryHarbourM</module>
+
+        <!--
+        <module>../../games/GameScoresBaseLibraryHarbourM</module>
+        <module>../../games/GameScoresBaseHTMLLibraryHarbourM</module>
+        <module>../../games/GameScoresBaseJ2MELibraryHarbourM</module>
+        -->
+        <module>../../games/GameScoresLocalJavaLibraryHarbourM</module>
+        <!--<module>../../games/GameScoresRemoteAndLocalJavaLibraryHarbourM</module>-->
+
+        <module>../../../store/ThirdPartyStoreJavaLibraryHarbourM</module>
+        <module>../../../store/NoThirdPartyStoreJavaLibraryHarbourM</module>
+
+        <module>../../media/graphics/layer/CollisionLayerJavaLibraryHarbourM</module>
+        <module>../../games/CollisionLibraryHarbourM</module>
+
+        <module>../../games/multiplayer/AllBinaryGameClientBaseNullJavaLibraryHarbourM</module>
+
+        <module>../../games/PickupLayerJavaLibraryHarbourM</module>
+
+        <module>../../games/DamageGameJavaLibraryHarbourM</module>
+        <module>../../games/DropJavaLibraryHarbourM</module>
+        <module>../../games/WeaponLayerJavaLibraryHarbourM</module>
+
+        <module>../../games/CombatGameJavaLibraryHarbourM</module>
+        <module>../../games/LifeJavaLibraryHarbourM</module>
+
+        <module>../../games/CommonHeadsUpDisplayCombatGameLibraryHarbourM</module>
+        <module>../../games/LifeOrDeathDataJavaLibraryHarbourM</module>
+
+        <module>../../games/BasicWeaponPartsJavaLibraryHarbourM</module>
+        <module>../../games/weapon/WeaponPropertiesJavaLibraryHarbourM</module>
+
+        <module>../../games/weapon/WeaponMineJavaLibraryHarbourM</module>
+
+        <!--
+        <module>../../media/graphics/effects/fireworks/FireworksJavaLibraryHarbourM</module>
+        -->
+
+        <module>../../media/graphics/geography/map/TerrainEventJavaLibraryHarbourM</module>
+
+<!--
+        <module>../../media/graphics/geography/map/BasicPlatformGeographicMapJavaLibraryHarbourM</module>
+        -->
+
+        <!--
+        <module>../../media/graphics/geography/map/RaceTrackHarbourP</module>
+        -->
+
+        <!--
+        XmlRpcJavaLibrary
+        RemoteXmlRpcJavaLibrary
+
+        Since POMs are built before the other libs is it best to handle this differently
+        ../../
+        <module>../../../../workharbour/j2me/games/strategy/rts/RTSGameJavaLibraryHarbourP</module>
+        -->
+
+        <module>../../media/graphics/OtherGraphicsMediaLibraryHarbourP</module>
+
+        <module>../../input/NoTouchButtonResourceAnimationJavaLibraryHarbourM</module>
+        <module>../../input/TouchButtonResourceAnimationJavaLibraryHarbourM</module>
+        <module>../../input/TouchButtonResourceOpenGLESAnimationJavaLibraryHarbourM</module>
+
+        <module>../../input/TrackingEventJavaLibraryHarbourM</module>
+        <module>../../../game/behavior/BehaviorLibraryHarbourP</module>
+
+        <module>../../media/sound/OtherSoundMediaLibraryHarbourP</module>
+
+        <module>../../../allbinary_src/licensing/ApplicationConfigurationJavaLibraryHarbourM</module>
+        <module>../../../allbinary_src/licensing/ApplicationConfigurationNoFSJavaLibraryHarbourM</module>
+        <!--<module>../../input/AllBinaryMagneticFieldSensorJavaLibraryHarbourM</module>-->
+        <!--<module>../../android/VirtualKeyboardJavaLibraryHarbourM</module>-->
+
+    </modules>
+
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>3.8.1</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+</project>
+

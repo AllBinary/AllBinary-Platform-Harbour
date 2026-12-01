@@ -1,0 +1,227 @@
+// Generated Code Do Not Modify
+// package org.allbinary.media.audio
+#include "hbclass.ch"
+
+CREATE CLASS PlayerComposite INHERIT JObject
+   VAR f_logUtil
+   VAR f_commonStrings
+   VAR f_player
+   VAR f_timeElapsedHelper
+   VAR f_gameTickTimeDelayHelper
+   METHOD initFields_PlayerComposite()
+   METHOD jifaces()
+   METHOD jinit_PlayerComposite_2(l_player, l_repeatTime)
+   METHOD addPlayerListener_1(l_playerListener)
+   METHOD removePlayerListener_1(l_playerListener)
+   METHOD close_0()
+   METHOD deallocate_0()
+   METHOD getContentType_0()
+   METHOD getDuration_0()
+   METHOD getMediaTime_0()
+   METHOD prefetch_0()
+   METHOD realize_0()
+   METHOD getState_0()
+   METHOD setLoopCount_1(l_count)
+   METHOD setMediaTime_1(l_now)
+   METHOD start_0()
+   METHOD stop_0()
+   METHOD getControl_1(l_controlType)
+   METHOD getControls_0()
+   METHOD setVolume_2(l_leftVolume, l_rightVolume)
+   METHOD getPlayerP_0()
+ENDCLASS
+
+CREATE CLASS PlayerComposite_jstatics
+   METHOD jclinit()
+ENDCLASS
+
+FUNCTION PlayerComposite_jcls()
+   STATIC s_o
+   IF s_o == NIL
+      s_o := PlayerComposite_jstatics()
+      s_o:jclinit()
+   ENDIF
+   RETURN s_o
+
+METHOD jclinit() CLASS PlayerComposite_jstatics
+   RETURN Self
+
+METHOD initFields_PlayerComposite() CLASS PlayerComposite
+   PlayerComposite_jcls()
+    ::f_logUtil := LogUtil_jcls():getInstance_0()
+    ::f_commonStrings := CommonStrings_jcls():getInstance_0()
+    ::f_timeElapsedHelper := TimeDelayHelper():jinit_TimeDelayHelper_1( 0 )
+    ::f_gameTickTimeDelayHelper := GameTickTimeDelayHelperFactory_jcls():getInstance_0()
+   RETURN Self
+
+METHOD jifaces() CLASS PlayerComposite
+   RETURN " Controllable Player " + ::JObject:jifaces()
+
+    
+METHOD jinit_PlayerComposite_2(l_player, l_repeatTime) CLASS PlayerComposite
+   ::JObject:jinit_JObject_0()
+   ::initFields_PlayerComposite()
+        Self:f_player := l_player
+        Self:f_timeElapsedHelper:f_delay := l_repeatTime
+   RETURN Self
+
+    
+METHOD addPlayerListener_1(l_playerListener) CLASS PlayerComposite
+        Self:f_player:addPlayerListener_1( l_playerListener )
+    RETURN NIL
+
+    
+METHOD removePlayerListener_1(l_playerListener) CLASS PlayerComposite
+        Self:f_player:removePlayerListener_1( l_playerListener )
+    RETURN NIL
+
+    
+METHOD close_0() CLASS PlayerComposite
+        Self:f_player:close_0()
+    RETURN NIL
+
+    
+METHOD deallocate_0() CLASS PlayerComposite
+        Self:f_player:deallocate_0()
+    RETURN NIL
+
+    
+METHOD getContentType_0() CLASS PlayerComposite
+        RETURN Self:f_player:getContentType_0()
+
+    
+METHOD getDuration_0() CLASS PlayerComposite
+        RETURN Self:f_player:getDuration_0()
+
+    
+METHOD getMediaTime_0() CLASS PlayerComposite
+        RETURN Self:f_player:getMediaTime_0()
+
+    
+METHOD prefetch_0() CLASS PlayerComposite
+   LOCAL jvcN80452, l_e
+        BEGIN SEQUENCE WITH {| e | Break( e ) }
+            Self:f_player:prefetch_0()
+        RECOVER USING jvcN80452
+            IF ValType( jvcN80452 ) != "C"
+                jvcN80452 := JR_Caught( jvcN80452 )
+                IF JR_InstanceOf( jvcN80452, "Exception" )
+                l_e := jvcN80452
+            Self:f_logUtil:put_4( Self:f_commonStrings:f_EXCEPTION, Self, e"prefetch", l_e )
+                ELSE
+                    Break( jvcN80452 )
+                ENDIF
+            ENDIF
+        END SEQUENCE
+    RETURN NIL
+
+    
+METHOD realize_0() CLASS PlayerComposite
+   LOCAL jvcN80618, l_e
+        BEGIN SEQUENCE WITH {| e | Break( e ) }
+            Self:f_player:realize_0()
+        RECOVER USING jvcN80618
+            IF ValType( jvcN80618 ) != "C"
+                jvcN80618 := JR_Caught( jvcN80618 )
+                IF JR_InstanceOf( jvcN80618, "Exception" )
+                l_e := jvcN80618
+            Self:f_logUtil:put_4( Self:f_commonStrings:f_EXCEPTION, Self, e"realize", l_e )
+                ELSE
+                    Break( jvcN80618 )
+                ENDIF
+            ENDIF
+        END SEQUENCE
+    RETURN NIL
+
+    
+METHOD getState_0() CLASS PlayerComposite
+        RETURN Self:f_player:getState_0()
+
+    
+METHOD setLoopCount_1(l_count) CLASS PlayerComposite
+        Self:f_player:setLoopCount_1( l_count )
+    RETURN NIL
+
+    
+METHOD setMediaTime_1(l_now) CLASS PlayerComposite
+   LOCAL jvrv, jvx := "", jvcN80928, l_e
+        BEGIN SEQUENCE WITH {| e | Break( e ) }
+            jvrv := Self:f_player:setMediaTime_1( l_now )
+            jvx := "r"
+            Break( JR_Esc() )
+        RECOVER USING jvcN80928
+            IF ValType( jvcN80928 ) != "C"
+                jvcN80928 := JR_Caught( jvcN80928 )
+                IF JR_InstanceOf( jvcN80928, "Exception" )
+                l_e := jvcN80928
+            Self:f_logUtil:put_4( Self:f_commonStrings:f_EXCEPTION, Self, e"setMediaTime", l_e )
+            RETURN JR_I32( - ( 1 ) )
+                ELSE
+                    Break( jvcN80928 )
+                ENDIF
+            ENDIF
+        END SEQUENCE
+        IF jvx == "r"
+            RETURN jvrv
+        ENDIF
+    RETURN NIL
+
+    
+METHOD start_0() CLASS PlayerComposite
+   LOCAL jvcN81185, l_e
+        BEGIN SEQUENCE WITH {| e | Break( e ) }
+            IF Self:f_timeElapsedHelper:isTime_1( Self:f_gameTickTimeDelayHelper:f_startTime )
+                Self:f_player:start_0()
+            ENDIF
+        RECOVER USING jvcN81185
+            IF ValType( jvcN81185 ) != "C"
+                jvcN81185 := JR_Caught( jvcN81185 )
+                IF JR_InstanceOf( jvcN81185, "Exception" )
+                l_e := jvcN81185
+            Self:f_logUtil:put_4( Self:f_commonStrings:f_EXCEPTION, Self, Self:f_commonStrings:f_START_METHOD_NAME, l_e )
+                ELSE
+                    Break( jvcN81185 )
+                ENDIF
+            ENDIF
+        END SEQUENCE
+    RETURN NIL
+
+    
+METHOD stop_0() CLASS PlayerComposite
+   LOCAL jvcN81418, l_e
+        BEGIN SEQUENCE WITH {| e | Break( e ) }
+            Self:f_player:stop_0()
+        RECOVER USING jvcN81418
+            IF ValType( jvcN81418 ) != "C"
+                jvcN81418 := JR_Caught( jvcN81418 )
+                IF JR_InstanceOf( jvcN81418, "Exception" )
+                l_e := jvcN81418
+            Self:f_logUtil:put_4( Self:f_commonStrings:f_EXCEPTION, Self, e"stop", l_e )
+                ELSE
+                    Break( jvcN81418 )
+                ENDIF
+            ENDIF
+        END SEQUENCE
+    RETURN NIL
+
+    
+METHOD getControl_1(l_controlType) CLASS PlayerComposite
+        RETURN Self:f_player:getControl_1( l_controlType )
+
+    
+METHOD getControls_0() CLASS PlayerComposite
+        Break( JR_Throwable( RuntimeException():jinit_RuntimeException_0() ) )
+
+    
+METHOD setVolume_2(l_leftVolume, l_rightVolume) CLASS PlayerComposite
+   LOCAL l_controllable2
+        l_controllable2 := (Self:f_player)
+        l_controllable2:setVolume_2( l_leftVolume, l_rightVolume )
+    RETURN NIL
+
+    
+METHOD getPlayerP_0() CLASS PlayerComposite
+        RETURN Self:f_player
+
+
+

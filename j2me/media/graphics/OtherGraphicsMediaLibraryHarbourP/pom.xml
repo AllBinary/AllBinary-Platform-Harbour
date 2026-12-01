@@ -1,0 +1,87 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>OtherGraphicsMediaLibraryPHarbour</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>OtherGraphicsMediaLibraryPHarbour</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+
+        <!--
+        -->
+        <module>../../graphics/animation/vector/VectorAnimationBaseJavaLibraryHarbourM</module>
+
+        <module>../../graphics/animation/vector/VectorAnimationJ2MEJavaLibraryHarbourM</module>
+        <module>../../graphics/animation/vector/VectorAnimationJavaLibraryHarbourM</module>
+
+        <module>../../graphics/VectorJavaLibraryHarbourM</module>
+
+        <module>../../graphics/BoundsJavaLibraryHarbourM</module>
+
+        <module>../../../../graphics/opengl/OpenGLESNullImageJavaLibraryHarbourM</module>
+        <module>../../../../graphics/opengl/OpenGLESNullImageJ2MEJavaLibraryHarbourM</module>
+
+        <module>../../graphics/animation/image/AllBinaryImageAnimationJavaLibraryHarbourM</module>
+        <module>../../graphics/animation/sprite/AllBinarySpriteAnimationJavaLibraryHarbourM</module>
+
+        <!--
+        ../../
+        <module>../../../../../workharbour/j2me/media/graphics/animation/sprite/AllBinaryQuarterSpriteAnimationJavaLibraryHarbourM</module>
+        -->
+        <!--
+        ../../
+        <module>../../../../../workharbour/j2me/media/graphics/animation/sprite/AllBinaryQuarterSpriteAnimation2JavaLibraryHarbourM</module>
+        -->
+
+        <module>../../graphics/animation/image/ImageJ2MEJavaLibraryHarbourM</module>
+        <!--
+        <module>../../graphics/animation/image/ImageHTMLJavaLibraryHarbourM</module>
+        -->
+        <!--<module>../../graphics/animation/image/ImageJ2SEJavaLibraryHarbourM</module>-->
+        <!--
+        <module>../../graphics/animation/image/ImageAndroidJavaLibraryHarbourM</module>
+        -->
+        <!--
+        <module>../../graphics/animation/image/ImageSwtJ2SEJavaLibraryHarbourM</module>
+        -->
+        
+        <!--
+        ../../
+        <module>../../../../../workharbour/j2me/media/graphics/layer/AllBinaryTiledLayerJavaLibraryHarbourM</module>
+        <module>../../graphics/layer/AllBinaryTiledLayerJavaLibraryHarbourM</module>
+        -->
+
+        <!-- Not used in Platform Libraries -->
+        <module>../../graphics/GraphicsBasicImageJavaLibraryHarbourM</module>
+        <!--
+        -->
+        <module>../../graphics/animation/image/AllBinaryImageAnimationRotationJavaLibraryHarbourM</module>
+
+    </modules>
+
+</project>
+

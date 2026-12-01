@@ -1,0 +1,63 @@
+// Generated Code Do Not Modify
+// package org.allbinary.logic.communication.log
+#include "hbclass.ch"
+
+CREATE CLASS LogUtil INHERIT JObject
+   METHOD initFields_LogUtil()
+   METHOD jinit_LogUtil_0()
+   METHOD putP_1(l_log)
+   METHOD putF_3(l_specialMessage, l_anyType, l_functionName)
+   METHOD putFS_3(l_specialMessage, l_className, l_functionName)
+   METHOD put_4(l_specialMessage, l_anyType, l_functionName, l_exception)
+ENDCLASS
+
+CREATE CLASS LogUtil_jstatics
+   VAR f_instance
+   METHOD jclinit()
+   METHOD getInstance_0()
+ENDCLASS
+
+FUNCTION LogUtil_jcls()
+   STATIC s_o
+   IF s_o == NIL
+      s_o := LogUtil_jstatics()
+      s_o:jclinit()
+   ENDIF
+   RETURN s_o
+
+METHOD jclinit() CLASS LogUtil_jstatics
+    ::f_instance := LogUtil():jinit_LogUtil_0()
+   RETURN Self
+
+METHOD initFields_LogUtil() CLASS LogUtil
+   LogUtil_jcls()
+   RETURN Self
+
+    
+METHOD getInstance_0() CLASS LogUtil_jstatics
+        RETURN LogUtil_jcls():f_instance
+
+    
+METHOD jinit_LogUtil_0() CLASS LogUtil
+   ::JObject:jinit_JObject_0()
+   ::initFields_LogUtil()
+   RETURN Self
+
+    
+METHOD putP_1(l_log) CLASS LogUtil
+    RETURN NIL
+
+    
+METHOD putF_3(l_specialMessage, l_anyType, l_functionName) CLASS LogUtil
+    RETURN NIL
+
+    
+METHOD putFS_3(l_specialMessage, l_className, l_functionName) CLASS LogUtil
+    RETURN NIL
+
+    
+METHOD put_4(l_specialMessage, l_anyType, l_functionName, l_exception) CLASS LogUtil
+    RETURN NIL
+
+
+

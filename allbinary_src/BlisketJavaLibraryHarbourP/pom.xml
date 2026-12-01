@@ -1,0 +1,147 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary.business</groupId>
+    <artifactId>BlisketJavaLibraryPHarbour</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>BlisketJavaLibraryPHarbour</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>3.8.1</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+    
+    <modules>
+
+        <!--
+        <module>../../j2me/AllBinaryJ2MELibraryHarbourP</module>
+        -->
+        <!--
+        <module>../data/DataJavaLibraryHarbourM</module>
+        -->
+
+        <module>../licensing/TestServiceClientInfoJavaLibraryHarbourM</module>        
+
+        <module>../data/DataTableInterfacesHarbourM</module>
+        
+        <module>../QueueJavaLibraryHarbourM</module>
+        
+        <!--
+        <module>../TokenizerJavaLibraryHarbourM</module>
+        -->
+
+        <module>../logging/LogConfigTypeFreeblisketJavaLibraryHarbourM</module>
+
+        <module>../JavaUtilLibraryHarbourM</module>
+        <module>../NullInitInfoJavaLibraryHarbourM</module>        
+        <module>../InitInfoJavaLibraryHarbourM</module>
+        <module>../PreLoaderHttpJavaLibraryHarbourM</module>
+        
+        <module>../TagsBaseJavaLibraryHarbourM</module>
+        <module>../CustomLoaderJavaLibraryHarbourM</module>
+        
+        <!--
+        <module>../logic/data/file/FileJ2SEJavaLibraryHarbourM</module>
+        <module>../logic/data/file/FileJavaLibraryHarbourM</module>
+        -->
+
+        <module>../data/SQLAllBinaryJavaLibraryHarbourM</module>
+
+        <!--
+        <module>../licensing/FileLicenseInitInfoJavaLibraryHarbourM</module>
+        -->
+
+        <module>../DocumentObjectModelJavaLibraryHarbourM</module>
+
+        <module>../VisualStyleJavaLibraryHarbourM</module>
+
+        <module>../ConfigurationJavaLibraryHarbourM</module>
+
+        <module>../VisualTransformBaseJavaLibraryHarbourM</module>
+
+        <module>../CategoryBaseJavaLibraryHarbourM</module>
+        <module>../CategoryJavaLibraryHarbourM</module>
+
+        <module>../UserJavaLibraryHarbourM</module>
+
+        <module>../PaymentGatewayBaseJavaLibraryHarbourM</module>
+
+        <module>../data/vo/EntitiesBlisketVOJavaLibraryHarbourM</module>
+        <module>../PaymentGatewayJavaLibraryHarbourM</module>
+        <module>../data/vo/EntitiesOrderHistoryVOJavaLibraryHarbourM</module>
+        <module>../data/vo/EntityPaymentGatewayVOJavaLibraryHarbourM</module>
+        <module>../data/vo/EntityStoreFrontVOJavaLibraryHarbourM</module>
+
+        <module>../data/EntitiesBlisketBaseInterfacesJavaLibraryHarbourM</module>
+        <module>../data/EntitiesBlisketBaseJavaLibraryHarbourM</module>
+        
+        <module>../data/EntitiesAdvertisementBaseJavaLibraryHarbourM</module>
+        <module>../data/EntityOrderHistoryJavaLibraryHarbourM</module>
+        <module>../data/EntityPaymentGatewayJavaLibraryHarbourM</module>
+        <module>../data/EntityVisualTransformJavaLibraryHarbourM</module>
+        <module>../data/EntityUserJavaLibraryHarbourM</module>
+        <module>../data/EntityWorkflowJavaLibraryHarbourM</module>
+
+        <module>../SMTPConfigurationJavaLibraryHarbourM</module>
+        <module>../SMTPBaseJavaLibraryHarbourM</module>
+
+        <module>../VisualTransformJavaLibraryHarbourM</module>
+
+        <module>../../replace_these_stub_projects/allbinary_src/YourRuntimeEnvironmentJavaLibraryHarbourM</module>
+        <module>../GatewayJavaLibraryHarbourM</module>
+        
+        <module>../WorkflowBaseJavaLibraryHarbourM</module>
+        <module>../WorkflowJavaLibraryHarbourM</module>
+
+        <module>../IdGeneratorUsingFilesJavaLibraryHarbourM</module>
+        <module>../BlisketPreVOJavaLibraryHarbourM</module>
+
+        <!-- 
+        EntitiesOrderHistoryVOJavaLibrary
+        UserJavaLibrary
+        -->
+        
+        <module>../BlisketVOJavaLibraryHarbourM</module>
+
+        <module>../UserCommerceJavaLibraryHarbourM</module>
+
+        <module>../CustomizerValidatorsJavaLibraryHarbourM</module>
+
+        <!-- 
+        AllBinaryCacheForShiftOneJavaLibrary
+        AllBinaryJSECacheJavaLibrary
+        ColorJavaLibrary
+        ImageJavaLibrary
+        -->
+        
+        <module>../logic/data/file/FileMediaJ2SEJavaLibraryHarbourM</module>
+        <module>../BlisketBaseJavaLibraryHarbourM</module>
+
+        <module>../logging/LoggingGAEAllHarbourM</module>
+        <module>../BlisketJavaLibraryHarbourM</module>
+        
+    </modules>
+
+</project>
+

@@ -1,0 +1,54 @@
+// Generated Code Do Not Modify
+// package org.allbinary.business.user.commerce.inventory.item.download
+#include "hbclass.ch"
+
+CREATE CLASS DownloadItemData INHERIT JObject
+   METHOD initFields_DownloadItemData()
+   METHOD jinit_DownloadItemData_0()
+ENDCLASS
+
+CREATE CLASS DownloadItemData_jstatics
+   VAR f_NAME INIT e"DOWNLOADITEM_NAME"
+   VAR f_ID INIT e"DOWNLOADITEM_ID"
+   VAR f_SYSTEM INIT e"DOWNLOADITEM_SYSTEM"
+   VAR f_PLATFORM INIT e"DOWNLOADITEM_PLATFORM"
+   VAR f_SPECIAL_NAME INIT e"DOWNLOADITEM_SPECIAL_NAME"
+   VAR f_VERSION INIT e"DOWNLOADITEM_VERSION"
+   VAR f_CHANGES INIT e"DOWNLOADITEM_CHANGES"
+   VAR f_LICENSE_FILE INIT e"DOWNLOADITEM_LICENSE_FILE"
+   VAR f_FILE INIT e"DOWNLOADITEM_FILE"
+   VAR f_EXTRA_FILES INIT e"DOWNLOADITEM_EXTRA_FILES"
+   VAR f_SIZE INIT e"DOWNLOADITEM_SIZE"
+   VAR f_VALID_TIME INIT e"DOWNLOADITEM_VALID_TIME"
+   VAR f_VALID_TIME_YEARS INIT e"DOWNLOADITEM_VALID_TIME_YEAR"
+   VAR f_VALID_TIME_MONTHS INIT e"DOWNLOADITEM_VALID_TIME_MONTH"
+   VAR f_VALID_TIME_DAYS INIT e"DOWNLOADITEM_VALID_TIME_DAY"
+   VAR f_VALID_TIME_HOURS INIT e"DOWNLOADITEM_VALID_TIME_HOUR"
+   VAR f_VALID_TIME_MINUTES INIT e"DOWNLOADITEM_VALID_TIME_MINUTES"
+   VAR f_VALID_TIME_SECONDS INIT e"DOWNLOADITEM_VALID_TIME_SECONDS"
+   VAR f_RETRIES INIT e"DOWNLOADITEM_RETRIES"
+   METHOD jclinit()
+ENDCLASS
+
+FUNCTION DownloadItemData_jcls()
+   STATIC s_o
+   IF s_o == NIL
+      s_o := DownloadItemData_jstatics()
+      s_o:jclinit()
+   ENDIF
+   RETURN s_o
+
+METHOD jclinit() CLASS DownloadItemData_jstatics
+   RETURN Self
+
+METHOD initFields_DownloadItemData() CLASS DownloadItemData
+   DownloadItemData_jcls()
+   RETURN Self
+
+METHOD jinit_DownloadItemData_0() CLASS DownloadItemData
+   ::JObject:jinit_JObject_0()
+   ::initFields_DownloadItemData()
+   RETURN Self
+
+
+

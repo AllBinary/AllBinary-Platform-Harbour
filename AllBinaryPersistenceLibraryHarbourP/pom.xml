@@ -1,0 +1,59 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>AllBinaryPersistenceLibraryPHarbour</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>AllBinaryPersistenceLibraryPHarbour</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+        
+        <!--
+        -->
+        <module>../allbinary_src/cache/AllBinaryCacheLibraryHarbourM</module>
+        <module>../allbinary_src/PermutationsJavaLibraryHarbourM</module>
+        <module>../allbinary_src/logic/BasePreloaderFileJavaLibraryHarbourM</module>
+        <module>../allbinary_src/logic/data/file/FileJavaLibraryHarbourM</module>
+        <module>../allbinary_src/logic/data/file/FileJ2SEJavaLibraryHarbourM</module>
+        <!--<module>../allbinary_src/data/DataJavaLibraryHarbourM</module>-->
+        <!--<module>../allbinary_src/logic/data/file/FileUnamedJavaLibraryHarbourM</module>-->
+        <!--<module>../allbinary_src/logic/data/file/FileAdvancedJavaLibraryHarbourM</module>-->
+        <!--<module>../allbinary_src/PreLoaderJavaLibraryHarbourM</module>-->
+        <!--<module>../allbinary_src/FileInitInfoJavaLibraryHarbourM</module>-->
+        <!--<module>../allbinary_src/PreLoaderFileJavaLibraryHarbourM</module>-->
+        <!--<module>../allbinary_src/PreLoaderLicenseJavaLibraryHarbourM</module>-->
+        <module>../j2me/PCResourceLibraryHarbourM</module>
+        <module>../j2me/ProgressJ2MEJavaLibraryHarbourM</module>
+        <module>../allbinary_src/licensing/ClientInfoBaseJavaLibraryHarbourM</module>
+        <!--<module>../allbinary_src/licensing/RemoteXmlRpcJavaLibraryHarbourM</module>-->
+        <!--<module>../allbinary_src/licensing/LicenseClientJavaLibraryHarbourM</module>-->
+
+        <!--
+        <module>../allbinary_src/PreLoaderLicenseJavaLibraryHarbourM</module>
+        -->
+    </modules>
+
+</project>
+

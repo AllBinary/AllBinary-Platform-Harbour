@@ -1,0 +1,88 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>AllBinaryBaseLibraryPOMHarbour</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>AllBinaryBaseLibraryPOMHarbour</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+        <module>../CommonJavaLibraryHarbourM</module>
+        <module>../TempBaseJavaLibraryHarbourM</module>
+        
+        <module>../../allbinary_src/LogHarbourM</module>
+        <module>../../allbinary_src/allbinary_src_designpatterns_srcHarbourM</module>
+        <module>../../allbinary_src/data/BaseDataJavaLibraryHarbourM</module>
+        <module>../../allbinary_src/cache/BaseCacheJavaLibraryHarbourM</module>
+        <module>../../allbinary_src/logic/BasePreloaderJavaLibraryHarbourM</module>
+        <module>../../allbinary_src/logic/BasePreloaderJ2MEJavaLibraryHarbourM</module>
+
+        <module>../ExceptionHTMLJavaLibraryHarbourM</module>
+        <module>../J2MEExceptionLibraryHarbourM</module>
+        <module>../../allbinary_src/J2SEExceptionLibraryHarbourM</module>
+        <module>../J2MEUtilJavaLibraryHarbourM</module>
+        <module>../J2MEColorJavaLibraryHarbourM</module>
+        <module>../EventJ2MELibraryHarbourM</module>
+
+        <module>../../allbinary_src/LogNoPlatformJavaLibraryHarbourM</module>
+        <module>../../allbinary_src/LogJ2MEJavaLibraryHarbourM</module>
+        <module>../../allbinary_src/LogJ2SEJavaLibraryHarbourM</module>
+        <!--<module>../../allbinary_src/LogAndroidJavaLibraryHarbourM</module>-->
+        <module>../logging/LoggingNoneHarbourM</module>
+        <module>../logging/LoggingJ2MEAllHarbourM</module>
+        <module>../logging/LoggingJ2MEExceptionHarbourM</module>
+        <!--<module>../logging/LoggingAndroidAllHarbourM</module>-->
+        <!--
+        //While it is a possible dependency option it really does not fit here
+        //as such it is actually build in the final POM builds instead
+        <module>../logging/LoggingRemoteExceptionHarbourM</module>  
+        -->
+        
+        <module>../J2MEWindowingJavaLibraryHarbourM</module>
+        
+        <module>../lib/BaseMathLibraryHarbourM</module>
+        <module>../lib/BasicMathLibraryHarbourM</module>
+        
+        <module>../../allbinary_src/ThreadLibraryHarbourM</module>
+        <!--<module>../../allbinary_src/ThreadHTMLLibraryHarbourM</module>-->
+        <module>../../replace_these_stub_projects/allbinary_src/NoneOnlyJavaLibraryHarbourM</module>
+        <module>../../allbinary_src/ThreadJ2MELibraryHarbourM</module>
+        <module>../time/TimeJavaLibraryHarbourM</module>
+
+        <module>../statistics/ApplicationStatisticsJ2SELibraryHarbourM</module>
+        <module>../statistics/ApplicationStatisticsJ2MELibraryHarbourM</module>
+        <module>../statistics/ApplicationStatisticsJavaLibraryHarbourM</module>
+
+        <module>../../allbinary_src/logging/BasicLogConfigTypeJavaLibraryHarbourM</module>
+        <module>../../allbinary_src/logging/LogConfigTypeGameClientJavaLibraryHarbourM</module>
+
+        <module>../../allbinary_src/hardware/HardwareLibraryPOHarbourM</module>
+
+        <module>../lib/TrigBaseLibraryHarbourM</module>
+
+    </modules>
+
+</project>
+

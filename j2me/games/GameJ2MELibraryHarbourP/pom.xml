@@ -1,0 +1,192 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.allbinary</groupId>
+  <artifactId>GameJ2MELibraryPOMHarbour</artifactId>
+  <packaging>pom</packaging>
+  <!-- AllBinary Platform Version Start -->
+  <version>1.0.0-SNAPSHOT</version>
+  <!-- AllBinary Platform Version End -->
+
+  <name>GameJ2MELibraryPOMHarbour</name>
+  <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+
+
+    <modules>
+
+        <!--
+        NoGyroSensorLibrary
+
+        -->
+        <!--<module>../../android/AndroidUtilJavaLibraryHarbourM</module>-->
+
+        <module>../../../allbinary_src/security/SimpleCryptLibraryHarbourM</module>
+        <!--
+        <module>../../../../working_thirdpartyharbour/security/BouncyCastleDESJavaLibraryHarbourM</module>
+        <module>../../../../working_thirdpartyharbour/communication/XmlRpc/XmlRpcJavaLibraryHarbourM</module>
+        -->
+        <module>../../../allbinary_src/TokenizerJavaLibraryHarbourM</module>
+        <module>../../../allbinary_src/security/BasicSecurityJavaLibraryHarbourM</module>
+        <!--<module>../../../replace_these_stub_projects/security/YourCryptFileJavaLibraryHarbourM</module>-->
+        <module>../../../replace_these_stub_projects/security/YourSecurityJavaLibraryHarbourM</module>
+        <module>../../../replace_these_stub_projects/communication/YourXmlRpcJavaLibraryHarbourM</module>
+        <module>../../../replace_these_stub_projects/allbinary_src/J2MEOnlyJavaLibraryHarbourM</module>
+        <module>../../../replace_these_stub_projects/allbinary_src/J2MECompatibilityJavaLibraryHarbourM</module>
+        <module>../../../replace_these_stub_projects/allbinary_src/J2MEJsInteropCompatibilityJavaLibraryHarbourM</module>
+
+        <module>../../DebugJavaLibraryHarbourM</module>             
+        <module>../../ResourceLibraryHarbourM</module>
+        <module>../../ResourceJ2MEJavaLibraryHarbourM</module>
+        <!--<module>../../AndroidResourceLibraryHarbourM</module>-->
+        <!--<module>../../../allbinary_src/hardware/AndroidSystemJavaLibraryHarbourM</module>-->
+
+        <module>../../../game/behavior/ArtificialIntelligenceLibraryHarbourM</module>
+
+        <module>../../media/graphics/PlatformNullImageJavaLibraryHarbourM</module>
+        <module>../../media/graphics/ImageCacheBaseJ2MEJavaLibraryHarbourM</module>
+        <module>../../media/graphics/ImageCacheJ2MEJavaLibraryHarbourM</module>
+        <module>../../../graphics/opengl/OpenGLJ2MENoneJavaLibraryHarbourM</module>
+        <module>../../../graphics/opengl/OpenGLNoneJavaLibraryHarbourM</module>
+        <module>../../../graphics/opengl/OpenGLNoneOtherJavaLibraryHarbourM</module>
+        <module>../../../graphics/opengl/OpenGLNoneOther2JavaLibraryHarbourM</module>
+        <module>../../../graphics/opengl/OpenGLESBaseJ2MEJavaLibraryHarbourM</module>
+
+        <module>../../media/graphics/animation/AnimationLibraryHarbourM</module>
+        <module>../../media/graphics/animation/RotationAnimationJavaLibraryHarbourM</module>
+
+        <module>../../games/GameInputLibraryHarbourM</module>
+
+        <module>../../games/GameScoresBaseJavaLibraryHarbourM</module>
+        <module>../../games/GameScoresBaseJ2MELibraryHarbourM</module>
+
+        <module>../../statistics/ApplicationStatisticsHTMLLibraryHarbourM</module>
+        <!--
+        <module>../../games/GameConfigurationHTMLJavaLibraryHarbourM</module>
+        -->
+        <module>../../games/GameConfigurationJ2MEJavaLibraryHarbourM</module>   
+        <module>../../games/GameConfigurationJavaLibraryHarbourM</module>
+
+        <module>../../games/GameIntermissionLibraryHarbourM</module>
+
+        <module>../../GroupLibraryHarbourM</module>
+
+        <module>../../input/NoSensorJavaLibraryHarbourM</module>
+
+        <module>../../input/AllBinarySensorJavaLibraryHarbourM</module>
+
+        <module>../../input/platform/me/GameInputMEJavaLibraryHarbourM</module>
+        <module>../../input/platform/me/GameInputMEKeyOnlyJavaLibraryHarbourM</module>
+        <module>../../input/platform/me/GameInputMEMotionJavaLibraryHarbourM</module>
+        <module>../../input/platform/pc/GameInputPCBaseJavaLibraryHarbourM</module>
+        <module>../../input/platform/pc/GameInputPCJavaLibraryHarbourM</module>
+        <module>../../input/platform/pc/GameInputPCKeyOnlyJavaLibraryHarbourM</module>
+        <module>../../input/platform/pc/GameInputPCMotionJavaLibraryHarbourM</module>
+        <module>../../input/platform/pc/GameInputSwtJavaLibraryHarbourM</module>
+
+        <module>../../input/AllBinaryGyroSensorJavaLibraryHarbourM</module>
+        <module>../../input/MotionGestureJavaLibraryHarbourM</module>
+        
+        <module>../../input/MotionGestureBaseJavaLibraryHarbourM</module>
+
+        <module>../../games/GameInputPersistanceLibraryHarbourM</module>
+        <module>../../games/GameInputNoPersistanceLibraryHarbourM</module>
+        
+        <module>../../lib/VectorThreeDimensionalLibraryHarbourM</module>
+        <module>../../input/AllBinaryAccelerometerSensorJavaLibraryHarbourM</module>
+        <module>../../input/NoGyroSensorJavaLibraryHarbourM</module>
+        <module>../../input/JSEGyroSensorJavaLibraryHarbourM</module>
+        <!--
+        <module>../../input/android/</module>
+        <module>../../input/platform/android/GameInputAndroidBaseJavaLibraryHarbourM</module>
+        -->
+
+        <module>../../media/sound/BasicPlayerJavaLibraryHarbourM</module>
+        <module>../../media/sound/BasicPlayerMIDP2JavaLibraryHarbourM</module>
+        <module>../../media/sound/NoPlayerJavaLibraryHarbourM</module>
+        <module>../../media/sound/SoundJ2MELibraryHarbourM</module>
+
+        <module>../../media/motion/AllBinaryVibrationJavaLibraryHarbourM</module>
+        <module>../../media/motion/NoVibrateJavaLibraryHarbourM</module>
+        <!--<module>../../media/motion/VibrateAndroidJavaLibraryHarbourM</module>-->
+
+        <module>../../media/graphics/NullCustomUIJavaLibraryHarbourM</module>
+        <module>../../media/graphics/NullCustomUIBaseJavaLibraryHarbourM</module>
+
+        <module>../../media/graphics/FormValidationJavaLibraryHarbourM</module>
+        
+        <module>../../media/graphics/FormJavaLibraryHarbourM</module>
+        <module>../../media/graphics/FormBaseJavaLibraryHarbourM</module>
+        <!--
+        <module>../../media/graphics/FormJMEJavaLibraryHarbourM</module>
+        -->
+        <module>../../../j2me/media/graphics/FormJMEJavaLibraryHarbourM</module>
+
+        <module>../../media/graphics/animation/AnimationResourceJavaLibraryHarbourM</module>
+        <module>../../media/graphics/animation/TransitionAnimationJavaLibraryHarbourM</module>
+        <module>../../media/graphics/animation/NoTransitionAnimationJavaLibraryHarbourM</module>
+        <!--
+        AndroidTransitionAnimationJavaLibraryM
+        -->
+        <module>../../media/graphics/animation/GameAnimationJavaLibraryHarbourM</module>
+        <module>../../games/GameResourceJavaLibraryHarbourM</module>
+        <module>../../games/GameSoundsJavaLibraryHarbourM</module>
+
+        <module>../../input/TouchInputLibraryHarbourP</module>
+
+        <module>../../media/MediaDataHarbourM</module>
+        <module>../../media/sound/NotDeviceSpecificNoMediaMIDP1LibraryHarbourM</module>
+
+        <module>../../../allbinary_src/content/ContentNoneJavaLibraryHarbourM</module>
+        <!--<module>../../../allbinary_src/content/ContentAndroidJavaLibraryHarbourM</module>-->
+
+        <module>../../games/GameConfigurationFormJavaLibraryHarbourM</module>
+
+        <module>../../FullScreenNoneJavaLibraryHarbourM</module>
+        <!--
+        <module>../../FullScreenJavaLibraryHarbourM</module>
+        -->
+
+        <module>../../../physics/VelocityLibraryHarbourM</module>
+
+        <module>../../games/weapon/SoundsBasicWeaponsJavaLibraryHarbourM</module>
+
+        <module>../../lib/TrigJ2MELibraryHarbourM</module>
+
+        <module>../../media/graphics/geography/map/LayerPlacementLibraryHarbourM</module>
+        <module>../../media/graphics/layer/AllBinaryLayerJavaLibraryHarbourM</module>
+
+        <module>../../ScreenCaptureNoneJavaLibraryHarbourM</module>
+        
+        <module>../licensing/GameLicensingNullJavaLibraryHarbourM</module>
+        
+        <module>../../business/advertisement/AllBinaryAdvertisementClientJavaLibraryHarbourM</module>
+        <module>../../business/advertisement/AdvertisementClientNoneJavaLibraryHarbourM</module>
+
+        <module>../GameNotificationJavaLibraryHarbourM</module>
+
+        <module>../../../graphics/opengl/NoSWTJavaLibraryHarbourM</module>
+        <module>../../../graphics/opengl/SWTWithoutJOGLJavaLibraryHarbourM</module>
+        <module>../SWTJavaLibraryHarbourM</module>
+        <module>../GameJ2MELibraryHarbourM</module>
+        
+        <!--
+        <module>../GameJ2MEOptionalLibraryPOHarbourM</module>
+        -->
+    
+    </modules>
+
+</project>
+
