@@ -1684,7 +1684,7 @@ METHOD isPaused_0() CLASS AllBinaryGameCanvas
 
 
 METHOD draw_1_GL(a1) CLASS AllBinaryGameCanvas
-    RETURN ::RunnableCanvas:draw_1_GL(a1)
+    RETURN __objSendMsg( ::RunnableCanvas, "draw_1_GL", a1 )
 
 METHOD draw_1(a1) CLASS AllBinaryGameCanvas
     IF JR_IsA(a1, "Graphics")

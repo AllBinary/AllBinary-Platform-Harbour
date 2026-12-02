@@ -189,7 +189,7 @@ METHOD removeRange_2(l_fromIndex, l_toIndex) CLASS ABVector
 
 
 METHOD setElementAt_2_Any_int(a1, a2) CLASS ABVector
-    RETURN ::Vector:setElementAt_2(a1, a2)
+    RETURN __objSendMsg( ::Vector, "setElementAt_2", a1, a2 )
 
 METHOD setElementAt_2(a1, a2) CLASS ABVector
     IF JR_IsInt(a2)
@@ -201,13 +201,13 @@ METHOD setElementAt_2(a1, a2) CLASS ABVector
     RETURN ::setElementAt_2_E_int(a1, a2)
 
 METHOD addElement_1_Any(a1) CLASS ABVector
-    RETURN ::Vector:addElement_1(a1)
+    RETURN __objSendMsg( ::Vector, "addElement_1", a1 )
 
 METHOD addElement_1(a1) CLASS ABVector
     RETURN ::addElement_1_E(a1)
 
 METHOD insertElementAt_2_Any_int(a1, a2) CLASS ABVector
-    RETURN ::Vector:insertElementAt_2(a1, a2)
+    RETURN __objSendMsg( ::Vector, "insertElementAt_2", a1, a2 )
 
 METHOD insertElementAt_2(a1, a2) CLASS ABVector
     IF JR_IsInt(a2)

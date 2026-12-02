@@ -155,7 +155,7 @@ METHOD getType_0() CLASS NullGameCanvas
 
 
 METHOD draw_1_GL(a1) CLASS NullGameCanvas
-    RETURN ::AllBinaryGameCanvas:draw_1_GL(a1)
+    RETURN __objSendMsg( ::AllBinaryGameCanvas, "draw_1_GL", a1 )
 
 METHOD draw_1(a1) CLASS NullGameCanvas
     IF JR_IsA(a1, "Graphics")

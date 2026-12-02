@@ -176,7 +176,7 @@ METHOD setColorRangeInterface_1(l_colorRangeInterface) CLASS ColorAtActionScript
 
 
 METHOD shouldProcess_1_Long(a1) CLASS ColorAtActionScriptCondition
-    RETURN ::BasicProfileActionScriptCondition:shouldProcess_1(a1)
+    RETURN __objSendMsg( ::BasicProfileActionScriptCondition, "shouldProcess_1", a1 )
 
 METHOD shouldProcess_1(a1) CLASS ColorAtActionScriptCondition
     IF JR_IsInt(a1)

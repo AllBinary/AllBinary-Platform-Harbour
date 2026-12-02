@@ -281,7 +281,7 @@ METHOD getType_0() CLASS RunnableCanvas
 
 
 METHOD waitOnNotify_1_int(a1) CLASS RunnableCanvas
-    RETURN ::MyCanvas:waitOnNotify_1(a1)
+    RETURN __objSendMsg( ::MyCanvas, "waitOnNotify_1", a1 )
 
 METHOD waitOnNotify_1(a1) CLASS RunnableCanvas
     IF JR_IsInt(a1)

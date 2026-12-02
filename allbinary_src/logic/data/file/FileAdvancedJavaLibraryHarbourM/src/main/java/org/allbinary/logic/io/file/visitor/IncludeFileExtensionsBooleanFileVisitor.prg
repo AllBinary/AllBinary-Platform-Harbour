@@ -58,7 +58,7 @@ METHOD visit_2(l_file, l_fileNameString) CLASS IncludeFileExtensionsBooleanFileV
 
 
 METHOD visit_1_Any(a1) CLASS IncludeFileExtensionsBooleanFileVisitor
-    RETURN ::BooleanFileVisitor:visit_1_Any(a1)
+    RETURN __objSendMsg( ::BooleanFileVisitor, "visit_1_Any", a1 )
 
 METHOD visit_1(a1) CLASS IncludeFileExtensionsBooleanFileVisitor
     IF JR_IsA(a1, "AbFile")

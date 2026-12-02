@@ -94,7 +94,7 @@ METHOD main_1(l_args) CLASS DirectoryOrIncludeFileExtensionA_4f1e99bee3_jstatics
 
 
 METHOD visit_1_Any(a1) CLASS DirectoryOrIncludeFileExtensionA_4f1e99bee3
-    RETURN ::IncludeFileExtensionsBooleanFileVisitor:visit_1_Any(a1)
+    RETURN __objSendMsg( ::IncludeFileExtensionsBooleanFileVisitor, "visit_1_Any", a1 )
 
 METHOD visit_1(a1) CLASS DirectoryOrIncludeFileExtensionA_4f1e99bee3
     IF JR_IsA(a1, "AbFile")

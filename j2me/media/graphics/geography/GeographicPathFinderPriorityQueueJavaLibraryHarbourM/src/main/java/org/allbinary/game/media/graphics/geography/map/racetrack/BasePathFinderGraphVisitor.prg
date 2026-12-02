@@ -77,7 +77,7 @@ METHOD getInvalidReason_1_Any(l_graphPath) CLASS BasePathFinderGraphVisitor
 
 
 METHOD jm3(a1, a2, a3) CLASS BasePathFinderGraphVisitor
-    RETURN ::PathFinderGraphVisitorBase:visit_3_SimpleWeightedGraph_Basi_1b5fef67c0(a1, a2, a3)
+    RETURN __objSendMsg( ::PathFinderGraphVisitorBase, "visit_3_SimpleWeightedGraph_Basi_1b5fef67c0", a1, a2, a3 )
 
 METHOD visit_3(a1, a2, a3) CLASS BasePathFinderGraphVisitor
     IF JR_IsA(a1, "SimpleWeightedGraph") .AND. JR_IsA(a2, "BasicArrayList") .AND. JR_IsA(a3, "BasicArrayList")
@@ -89,7 +89,7 @@ METHOD visit_3(a1, a2, a3) CLASS BasePathFinderGraphVisitor
     RETURN ::visit_3_SimpleWeightedGraph_Basi_1b5fef67c0(a1, a2, a3)
 
 METHOD isValid_1_GraphPath(a1) CLASS BasePathFinderGraphVisitor
-    RETURN ::PathFinderGraphVisitorBase:isValid_1_GraphPath(a1)
+    RETURN __objSendMsg( ::PathFinderGraphVisitorBase, "isValid_1_GraphPath", a1 )
 
 METHOD isValid_1(a1) CLASS BasePathFinderGraphVisitor
     IF JR_IsA(a1, "GraphPath")
@@ -98,7 +98,7 @@ METHOD isValid_1(a1) CLASS BasePathFinderGraphVisitor
     RETURN ::isValid_1_Any(a1)
 
 METHOD getInvalidReason_1_GraphPath(a1) CLASS BasePathFinderGraphVisitor
-    RETURN ::PathFinderGraphVisitorBase:getInvalidReason_1_GraphPath(a1)
+    RETURN __objSendMsg( ::PathFinderGraphVisitorBase, "getInvalidReason_1_GraphPath", a1 )
 
 METHOD getInvalidReason_1(a1) CLASS BasePathFinderGraphVisitor
     IF JR_IsA(a1, "GraphPath")

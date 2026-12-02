@@ -68,7 +68,7 @@ METHOD close_0() CLASS NullWriter
 
 
 METHOD write_1_charA(a1) CLASS NullWriter
-    RETURN ::Writer:write_1_charA(a1)
+    RETURN __objSendMsg( ::Writer, "write_1_charA", a1 )
 
 METHOD write_1(a1) CLASS NullWriter
     IF JR_IsInt(a1)

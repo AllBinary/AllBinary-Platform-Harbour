@@ -45,7 +45,7 @@ METHOD getInstance_0() CLASS OpenGLBitmapFactory_jstatics
 
     
 METHOD createBitmap_3(l_width, l_height, l_config) CLASS OpenGLBitmapFactory
-        RETURN OpenGLBitmap():jinit_OpenGLBitmap_1( Image_jcls():createImage_2( l_width, l_height ) )
+        RETURN OpenGLBitmap():jinit_OpenGLBitmap_1( Image_jcls():createImageWH_2( l_width, l_height ) )
 
     
 METHOD decodeStream_1(l_inputStream) CLASS OpenGLBitmapFactory

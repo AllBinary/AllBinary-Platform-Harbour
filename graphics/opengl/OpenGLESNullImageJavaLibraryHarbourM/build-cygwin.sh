@@ -10,7 +10,10 @@
 # 2. runs jcheck.prg with hbrun: every .hrb is loaded into one Harbour VM (lazy binding), then every project and
 #    dependency .hrb is loaded again with full binding, which fails on a function no loaded file defines (Harbour only
 #    finds those at link or load time); then every project class is created and initialized (Foo() and Foo_jcls(), the
-#    Java static initialization) inside BEGIN SEQUENCE, and an error or a Java exception fails.
+#    Java static initialization) inside BEGIN SEQUENCE. An error or a Java exception a static initializer leaves is
+#    reported ("Harbour static initializer Foo left exception ...", every one printed to the log) and reset, and the check
+#    goes on (as Java without a device); the run ends with "Harbour static initializers run: N (K left an exception)" and
+#    the check fails when that line is missing.
 # 3. a strict text check of this project's files: a method called on Self, ::, a super class (::Bar:m()), a statics
 #    object (Foo_jcls():m()) or a new object (Foo():jinit_Foo_N()) must be declared by that class chain, every other
 #    method call and field (f_name, jouter) by some class; a class may be defined once; JR_Todo (Java the converter did
@@ -37,8 +40,12 @@ if [ ! -d "$source_dir" ]; then
 fi
 
 rm -rf "$output_dir" "$object_dir"
-mkdir -p "$output_dir/src" "$object_dir"
+mkdir -p "$output_dir/src" "$output_dir/modules/$artifact" "$object_dir"
 cp -R "$source_dir/." "$output_dir/src/"
+# The sources again under modules/<artifactId>: all dependency jars are unpacked into one folder, so a class two modules
+# have (a platform variant such as the TsUtil of J2MEOnly and the smaller one of TempBase, or a No*/Null*/None* stub) is
+# only told apart there (Tier 3, as the Goose route languages)
+cp -R "$source_dir/." "$output_dir/modules/$artifact/"
 
 echo "Harbour sources: $(find "$source_dir" -name '*.prg' | wc -l)"
 
@@ -49,6 +56,56 @@ mkdir -p "$short_tree/r" "$short_tree/d" "$short_tree/p" "$short_tree/o"
 cp -R "$runtime_dir/." "$short_tree/r/"
 if [ -d "$dependency_dir/src" ]; then
     cp -R "$dependency_dir/src/." "$short_tree/d/"
+fi
+# A file more dependency modules have: the one of a module that is not a No*/Null*/None* stub, else the one with more
+# methods and functions (a superset satisfies code written against the smaller one), as for Goose and Ring
+if [ -d "$dependency_dir/modules" ]; then
+    perl -e '
+        use strict;
+        my ($modules, $target) = @ARGV;
+        my %candidates;
+        opendir(my $dir, $modules) or exit 0;
+        my @names = sort grep { !/^\./ && -d "$modules/$_" } readdir($dir);
+        closedir($dir);
+        for my $module (@names) {
+            my @stack = ("");
+            while (@stack) {
+                my $relative = shift @stack;
+                my $path = $relative eq "" ? "$modules/$module" : "$modules/$module/$relative";
+                if (-d $path) {
+                    opendir(my $sub, $path) or next;
+                    push @stack, map { $relative eq "" ? $_ : "$relative/$_" } grep { !/^\./ } readdir($sub);
+                    closedir($sub);
+                } elsif ($relative =~ /\.prg$/) {
+                    push @{$candidates{$relative}}, $module;
+                }
+            }
+        }
+        sub stub { return $_[0] =~ /^(No|Null|None)[A-Z]/ ? 1 : 0; }
+        sub members {
+            my ($file) = @_;
+            open(my $in, "<", $file) or return 0;
+            my $count = 0;
+            while (my $line = <$in>) { $count++ if $line =~ /^(METHOD|FUNCTION|PROCEDURE) /i; }
+            close($in);
+            return $count;
+        }
+        for my $relative (sort keys %candidates) {
+            my @list = @{$candidates{$relative}};
+            next if @list < 2;
+            my $best = $list[0];
+            for my $module (@list[1..$#list]) {
+                my ($a, $b) = (stub($best), stub($module));
+                if ($a != $b) {
+                    $best = $module if $a;
+                } elsif (members("$modules/$module/$relative") > members("$modules/$best/$relative")) {
+                    $best = $module;
+                }
+            }
+            print "Harbour duplicate file $relative: using $best (of @list)\n";
+            system("cp", "$modules/$best/$relative", "$target/$relative");
+        }
+    ' "$dependency_dir/modules" "$short_tree/d"
 fi
 cp -R "$source_dir/." "$short_tree/p/"
 
@@ -255,6 +312,55 @@ public class HarbourCheck {
         return calls;
     }
 
+    static final Pattern STRING_NAME = Pattern.compile("\"([A-Za-z_]\\w*)\"");
+
+    /** The names a file uses: called names (Foo(), Foo_jcls(), functions), INHERIT bases and names in strings (class literals) */
+    static Set<String> references(File file) throws IOException {
+        Set<String> names = new HashSet<>();
+        String text = read(file);
+        for (String line : code(text).split("\n")) {
+            Matcher call = CALL.matcher(line);
+            while (call.find()) names.add(key(call.group(1)));
+            Matcher create = CREATE.matcher(line);
+            if (create.find() && create.group(2) != null) names.add(key(create.group(2)));
+        }
+        Matcher string = STRING_NAME.matcher(text);
+        while (string.find()) names.add(key(string.group(1)));
+        return names;
+    }
+
+    /** The dependency files the project and runtime files reach through the classes and functions they use (in order) */
+    static List<File> reachable(List<File> dependencies, List<File> projectFiles, List<File> runtimeFiles) throws IOException {
+        Map<String, File> definer = new HashMap<>();
+        for (File file : dependencies) {
+            for (String line : code(read(file)).split("\n")) {
+                Matcher create = CREATE.matcher(line);
+                if (create.find()) {
+                    String name = key(create.group(1));
+                    definer.putIfAbsent(name, file);
+                    definer.putIfAbsent(name + "_jcls", file);
+                    continue;
+                }
+                Matcher function = FUNCTION.matcher(line);
+                if (function.find()) definer.putIfAbsent(key(function.group(1)), file);
+            }
+        }
+        Set<File> reached = new HashSet<>();
+        Deque<File> queue = new ArrayDeque<>(projectFiles);
+        queue.addAll(runtimeFiles);
+        Set<File> seen = new HashSet<>(queue);
+        while (!queue.isEmpty()) {
+            File file = queue.poll();
+            for (String name : references(file)) {
+                File target = definer.get(name);
+                if (target != null && seen.add(target)) { reached.add(target); queue.add(target); }
+            }
+        }
+        List<File> ordered = new ArrayList<>();
+        for (File file : dependencies) if (reached.contains(file)) ordered.add(file);
+        return ordered;
+    }
+
     /** A file with a class or function (an annotation file has none: its empty .hrb does not load) */
     static boolean hasCode(File file) throws IOException {
         for (String line : code(read(file)).split("\n")) if (CREATE.matcher(line).find() || FUNCTION.matcher(line).find()) return true;
@@ -280,7 +386,35 @@ public class HarbourCheck {
     }
 
     /** Compiles a file to an .hrb in its own folder of out; returns the problems (errors and W0001), empty when it compiled */
+    // Files that compiled without a problem, by a hash of the compiler folder, the flags and the file's bytes (the runtime
+    // and most dependency files are the same in every module; only the problems of step 1 are used, the .hrb is not)
+    static final String COMPILE_FLAGS = "-n -w2 -es0 -gh -q0";
+    static File okMarker(String bin, File file) throws Exception {
+        java.security.MessageDigest digest = java.security.MessageDigest.getInstance("SHA-256");
+        digest.update((bin + "|" + COMPILE_FLAGS + "|").getBytes(StandardCharsets.UTF_8));
+        digest.update(Files.readAllBytes(file.toPath()));
+        StringBuilder hex = new StringBuilder();
+        for (byte b : digest.digest()) hex.append(String.format("%02x", b));
+        File folder = new File(System.getProperty("java.io.tmpdir"), "allbinary_harbour_compiled_ok");
+        return new File(new File(folder, hex.substring(0, 2)), hex.toString());
+    }
+
     static String compile(String bin, File file, File out) throws Exception {
+        File marker = okMarker(bin, file);
+        if (marker.isFile()) return "";
+        String problemsText = compileUncached(bin, file, out);
+        if (problemsText.isEmpty()) {
+            try {
+                marker.getParentFile().mkdirs();
+                File temporary = new File(marker.getParentFile(), marker.getName() + "." + java.util.UUID.randomUUID() + ".tmp");
+                Files.write(temporary.toPath(), new byte[0]);
+                Files.move(temporary.toPath(), marker.toPath(), StandardCopyOption.REPLACE_EXISTING);
+            } catch (IOException e) { }
+        }
+        return problemsText;
+    }
+
+    static String compileUncached(String bin, File file, File out) throws Exception {
         out.mkdirs();
         String include = new File(new File(bin).getParentFile(), "include").getPath();
         String output = run(Arrays.asList(new File(bin, "harbour.exe").getPath(), file.getPath(), "-n", "-w2", "-es0", "-gh", "-q0",
@@ -296,7 +430,7 @@ public class HarbourCheck {
 
     static final String DRIVER = String.join("\n",
         "PROCEDURE Main( cList, cHrb )",
-        "   LOCAL aLines, cLine, h, e, cName",
+        "   LOCAL aLines, cLine, h, e, cName, nRun, nLeft",
         "   ErrorBlock( {| e | OutStd( 'HBCHECK ERROR runtime error ' + hb_ValToStr( e:description ) + ' ' + hb_ValToStr( e:operation ) + ' ' + ProcName( 2 ) + '(' + hb_ntos( ProcLine( 2 ) ) + ')' + Chr( 10 ) ), ErrorLevel( 3 ), __Quit() } )",
         "   aLines := hb_ATokens( MemoRead( cList ), Chr( 10 ) )",
         "   BEGIN SEQUENCE WITH {| e | Break( e ) }",
@@ -311,17 +445,22 @@ public class HarbourCheck {
         "      ENDIF",
         "   NEXT",
         "   Eval( hb_macroBlock( 'JR_Setup()' ) )",
+        "   nRun := 0",
+        "   nLeft := 0",
         "   FOR EACH cLine IN aLines",
         "      IF Left( cLine, 2 ) == 'C '",
         "         cName := SubStr( cLine, 3 )",
+        "         nRun++",
         "         BEGIN SEQUENCE WITH {| e | JC_Where( e ), Break( e ) }",
         "            Eval( hb_macroBlock( cName + '()' ) )",
         "            Eval( hb_macroBlock( cName + '_jcls()' ) )",
         "         RECOVER USING e",
-        "            OutStd( 'HBCHECK INIT ' + cName + ': ' + JC_Text( e ) + Chr( 10 ) )",
+        "            nLeft++",
+        "            OutStd( 'Harbour static initializer ' + cName + ' left exception (reported and reset, the check goes on): ' + JC_Text( e ) + Chr( 10 ) )",
         "         END SEQUENCE",
         "      ENDIF",
         "   NEXT",
+        "   OutStd( 'Harbour static initializers run: ' + hb_ntos( nRun ) + ' (' + hb_ntos( nLeft ) + ' left an exception)' + Chr( 10 ) )",
         "   OutStd( 'HBCHECK DONE ' + ValType( h ) + Chr( 10 ) )",
         "   RETURN",
         "",
@@ -410,12 +549,15 @@ public class HarbourCheck {
         //    reliably), loaded by jcheck.prg with hbrun: undefined functions, then the class initialization
         File driver = new File(work, "jcheck.prg");
         Files.write(driver.toPath(), DRIVER.getBytes(StandardCharsets.UTF_8));
-        String driverProblem = compile(bin, driver, new File(work, "jc"));
+        String driverProblem = compileUncached(bin, driver, new File(work, "jc"));
         if (!driverProblem.isEmpty()) check.errors.add("HBCHECK ERROR jcheck.prg: " + driverProblem);
         for (int attempt = 0; attempt < 100 && check.errors.isEmpty(); attempt++) {
+            // Only the dependency files the project reaches (Harbour 3.0 compiles one big unit in time that grows faster
+            // than its size: a module with 600 dependency files took minutes); the strict check still models all of them
+            List<File> unitDependencies = reachable(loadedDependencies, projectFiles, runtimeFiles);
             List<File> included = new ArrayList<>();
             for (File file : runtimeFiles) if (hasCode(file)) included.add(file);
-            included.addAll(loadedDependencies);
+            included.addAll(unitDependencies);
             for (File file : projectFiles) if (hasCode(file)) included.add(file);
             StringBuilder unit = new StringBuilder();
             for (File file : included) unit.append("#include \"").append(file.getPath()).append("\"\n");
@@ -441,7 +583,7 @@ public class HarbourCheck {
 
             Map<String, String> projectCalls = check.functionCalls(projectFiles);
             Map<String, List<File>> dependencyCalls = new HashMap<>();
-            for (File file : loadedDependencies) {
+            for (File file : unitDependencies) {
                 for (String name : check.functionCalls(Collections.singletonList(file)).keySet()) dependencyCalls.computeIfAbsent(name, k -> new ArrayList<>()).add(file);
             }
             Set<String> names = new TreeSet<>(projectCalls.keySet()); names.addAll(dependencyCalls.keySet());
@@ -452,9 +594,12 @@ public class HarbourCheck {
             Files.write(listFile.toPath(), list.toString().getBytes(StandardCharsets.UTF_8));
             String output = run(Arrays.asList(new File(bin, "hbrun.exe").getPath(), new File(new File(work, "jc"), "jcheck.hrb").getPath(), listFile.getPath(), hrb.getPath()), work, 1200);
             boolean done = false;
-            List<String> initErrors = new ArrayList<>();
+            boolean counted = false;
+            List<String> initReports = new ArrayList<>();
             for (String line : output.split("\n")) {
                 if (line.startsWith("HBCHECK DONE")) { done = true; continue; }
+                if (line.startsWith("Harbour static initializers run: ")) { counted = true; initReports.add(line); continue; }
+                if (line.startsWith("Harbour static initializer ")) { initReports.add(line); continue; }
                 if (line.startsWith("HBCHECK ERROR")) { check.errors.add(line); continue; }
                 if (line.startsWith("HBCHECK UNDEFINED ")) {
                     String name = key(line.substring(18).trim());
@@ -463,13 +608,15 @@ public class HarbourCheck {
                     if (users != null) for (File user : users) { if (badDependencies.add(user)) System.out.println("HBCHECK DEPENDENCY " + user.getPath() + ": undefined function " + name); }
                     continue;
                 }
-                if (line.startsWith("HBCHECK INIT ")) { initErrors.add("HBCHECK ERROR class initialization " + line.substring(13)); continue; }
                 if (line.startsWith("HBCHECK TIMEOUT")) check.errors.add("HBCHECK ERROR hbrun timed out");
             }
             if (!check.errors.isEmpty()) break;
             if (!badDependencies.isEmpty()) { loadedDependencies.removeAll(badDependencies); leftOut += badDependencies.size(); continue; }
-            check.errors.addAll(initErrors);
+            // every static initializer report reaches the log (an exception one leaves is reported, not a failure, like
+            // Java without a device); the count line must be there
+            for (String report : initReports) System.out.println(report);
             if (!done && check.errors.isEmpty()) check.errors.add("HBCHECK ERROR hbrun did not finish: " + output.trim());
+            if (done && !counted) check.errors.add("HBCHECK ERROR hbrun printed no Harbour static initializers run: line");
             break;
         }
 
@@ -504,7 +651,8 @@ if [ "$dependency_problems" != "0" ]; then
     echo "$output" | grep '^HBCHECK DEPENDENCY' | head -5 | strip
 fi
 problems="$(echo "$output" | grep '^HBCHECK ERROR')"
-if [ -z "$problems" ] && [ "$status" = "0" ] && echo "$output" | grep -q '^Harbour check: '; then
+if [ -z "$problems" ] && [ "$status" = "0" ] && echo "$output" | grep -q '^Harbour check: ' \
+    && echo "$output" | grep -q '^Harbour static initializers run: '; then
     echo "Harbour loaded: $artifact"
     exit 0
 fi

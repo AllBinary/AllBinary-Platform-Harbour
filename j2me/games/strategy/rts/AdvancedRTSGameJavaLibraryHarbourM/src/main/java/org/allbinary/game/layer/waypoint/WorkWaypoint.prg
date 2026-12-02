@@ -87,7 +87,7 @@ METHOD getType_0() CLASS WorkWaypoint
 
 
 METHOD visit_1_PathFindingLayerInterface(a1) CLASS WorkWaypoint
-    RETURN ::Waypoint:visit_1(a1)
+    RETURN __objSendMsg( ::Waypoint, "visit_1", a1 )
 
 METHOD visit_1(a1) CLASS WorkWaypoint
     IF JR_IsA(a1, "UnitLayer")

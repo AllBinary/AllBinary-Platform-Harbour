@@ -236,7 +236,7 @@ METHOD nextSong_3(l_nextSongSound, l_leftVolume, l_rightVolume) CLASS MyCanvas
 
 
 METHOD draw_1_GL(a1) CLASS MyCanvas
-    RETURN ::Canvas:draw_1(a1)
+    RETURN __objSendMsg( ::Canvas, "draw_1", a1 )
 
 METHOD draw_1(a1) CLASS MyCanvas
     IF JR_IsA(a1, "Graphics")

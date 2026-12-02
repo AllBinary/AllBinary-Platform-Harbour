@@ -52,7 +52,7 @@ METHOD close_0() CLASS NullOutputStream
 
 
 METHOD write_1_byteA(a1) CLASS NullOutputStream
-    RETURN ::OutputStream:write_1_byteA(a1)
+    RETURN __objSendMsg( ::OutputStream, "write_1_byteA", a1 )
 
 METHOD write_1(a1) CLASS NullOutputStream
     IF JR_IsInt(a1)

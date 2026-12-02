@@ -49,7 +49,7 @@ METHOD process_1_EclipseDisplay(l_display) CLASS SWTRunnableProcessor
 
 
 METHOD process_1_Display(a1) CLASS SWTRunnableProcessor
-    RETURN ::SWTProcessor:process_1(a1)
+    RETURN __objSendMsg( ::SWTProcessor, "process_1", a1 )
 
 METHOD process_1(a1) CLASS SWTRunnableProcessor
     IF JR_IsA(a1, "EclipseDisplay")

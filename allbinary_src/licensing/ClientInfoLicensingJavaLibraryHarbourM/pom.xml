@@ -99,6 +99,139 @@
             <optional>true</optional>
         </dependency>
 
+        <!-- Harbour (as GNU Awk): AbPathData of LogJ2SEJavaLibraryHarbour (getNameFromPath, getExtension, getExtensionIndex) is used by AbFilePath of BasePreloaderFileJavaLibraryHarbour, which has it as an optional dependency (not transitive); the AbPathData of LogJ2MEJavaLibraryHarbour lacks those methods, so the strict check reports them unresolved without it -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>LogJ2SEJavaLibraryHarbour</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- Harbour (as GNU Awk): BouncyCastleProvider of YourSecurityJavaLibraryHarbour is used by a dependency (an optional dependency of a dependency is not transitive, and the Harbour check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>YourSecurityJavaLibraryHarbour</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- Harbour (as GNU Awk): DataOutputStreamFactory of FileJ2SEJavaLibraryHarbour is used by a dependency (an optional dependency of a dependency is not transitive, and the Harbour check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>FileJ2SEJavaLibraryHarbour</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- Harbour (as GNU Awk): DebugFactory of DebugJavaLibraryHarbour is used by a dependency (an optional dependency of a dependency is not transitive, and the Harbour check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>DebugJavaLibraryHarbour</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- Harbour (as GNU Awk): ResourceUtil of PCResourceLibraryHarbour is used by a dependency (an optional dependency of a dependency is not transitive, and the Harbour check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>PCResourceLibraryHarbour</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- Harbour (as GNU Awk): TsUtil of J2MEOnlyJavaLibraryHarbour is used by a dependency (an optional dependency of a dependency is not transitive, and the Harbour check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>J2MEOnlyJavaLibraryHarbour</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- Harbour (as GNU Awk): URLGLOBALS of BasePreloaderFileJavaLibraryHarbour is used by a dependency (an optional dependency of a dependency is not transitive, and the Harbour check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>BasePreloaderFileJavaLibraryHarbour</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- Harbour (as GNU Awk): Form of microemu-midp-for-polyglotHarbour is used by a dependency (an optional dependency of a dependency is not transitive, and the Harbour check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.microemu</groupId>
+            <artifactId>microemu-midp-for-polyglotHarbour</artifactId>
+            <version>2.0.4</version>
+            <optional>true</optional>
+        </dependency>
+        <!-- Harbour (as GNU Awk): AndroidUtil of J2MEForJ2MEJavaLibraryHarbour is used by a dependency (an optional dependency of a dependency is not transitive, and the Harbour check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>J2MEForJ2MEJavaLibraryHarbour</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- Harbour (as GNU Awk): ThreadPool of ThreadJ2MELibraryHarbour is used by a dependency (an optional dependency of a dependency is not transitive, and the Harbour check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>ThreadJ2MELibraryHarbour</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- Harbour (as GNU Awk): Features of GameConfigurationJavaLibraryHarbour is used by a dependency (an optional dependency of a dependency is not transitive, and the Harbour check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>GameConfigurationJavaLibraryHarbour</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- Harbour (as GNU Awk): GameStatisticsFactory of ApplicationStatisticsJ2MELibraryHarbour is used by a dependency (an optional dependency of a dependency is not transitive, and the Harbour check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>ApplicationStatisticsJ2MELibraryHarbour</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- Harbour (as GNU Awk): MultiPlayerGameFeatureFactory of TempJavaLibraryHarbour is used by a dependency (an optional dependency of a dependency is not transitive, and the Harbour check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>TempJavaLibraryHarbour</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- Harbour (as GNU Awk): TouchJ2ME of TouchJ2MENoneJavaLibraryHarbour is used by a dependency (an optional dependency of a dependency is not transitive, and the Harbour check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>TouchJ2MENoneJavaLibraryHarbour</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- Harbour (as GNU Awk): KeyValuePersistance of GameConfigurationJ2MEJavaLibraryHarbour is used by a dependency (an optional dependency of a dependency is not transitive, and the Harbour check of a module requires every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>GameConfigurationJ2MEJavaLibraryHarbour</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
     </dependencies>
 
     <!-- Planned language build: PlannedLanguagePomBuildUpdater -->

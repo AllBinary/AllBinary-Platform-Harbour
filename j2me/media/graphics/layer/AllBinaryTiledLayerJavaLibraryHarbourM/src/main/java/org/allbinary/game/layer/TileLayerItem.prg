@@ -94,7 +94,7 @@ METHOD getLabel_0() CLASS TileLayerItem
 
 
 METHOD setOwner_1_Displayable(a1) CLASS TileLayerItem
-    RETURN ::ABCustomItem:setOwner_1_Displayable(a1)
+    RETURN __objSendMsg( ::ABCustomItem, "setOwner_1_Displayable", a1 )
 
 METHOD setOwner_1(a1) CLASS TileLayerItem
     IF JR_IsA(a1, "Screen")

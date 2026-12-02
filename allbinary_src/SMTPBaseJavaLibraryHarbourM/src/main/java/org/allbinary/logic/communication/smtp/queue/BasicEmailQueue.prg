@@ -132,7 +132,7 @@ METHOD send_1(l_emailInterface) CLASS BasicEmailQueue
 
 
 METHOD offer_1_Any(a1) CLASS BasicEmailQueue
-    RETURN ::BasicQueue:offer_1(a1)
+    RETURN __objSendMsg( ::BasicQueue, "offer_1", a1 )
 
 METHOD offer_1(a1) CLASS BasicEmailQueue
     IF JR_IsA(a1, "EmailInterface")
@@ -141,7 +141,7 @@ METHOD offer_1(a1) CLASS BasicEmailQueue
     RETURN ::offer_1_Any(a1)
 
 METHOD remove_1_Any(a1) CLASS BasicEmailQueue
-    RETURN ::BasicQueue:remove_1(a1)
+    RETURN __objSendMsg( ::BasicQueue, "remove_1", a1 )
 
 METHOD remove_1(a1) CLASS BasicEmailQueue
     IF JR_IsA(a1, "EmailInterface")

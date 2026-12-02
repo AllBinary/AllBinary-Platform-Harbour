@@ -178,7 +178,7 @@ METHOD paint_1(l_graphics) CLASS AndroidTitleProgressBar
 
 
 METHOD init_1_AllBinaryMidlet(a1) CLASS AndroidTitleProgressBar
-    RETURN ::ProgressCanvas:init_1(a1)
+    RETURN __objSendMsg( ::ProgressCanvas, "init_1", a1 )
 
 METHOD init_1(a1) CLASS AndroidTitleProgressBar
     IF JR_IsA(a1, "ProgressActivityInterface")

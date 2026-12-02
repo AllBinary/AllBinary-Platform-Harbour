@@ -64,7 +64,7 @@ METHOD scale_3(l_image, l_width, l_height) CLASS ImageJ2MEScaleUtil
             l_originalHTMLImage := l_image
             l_originalPlayNImage := l_originalHTMLImage:getImage_0()
         ENDIF
-        l_scaledImage := Image_jcls():createImage_2( l_width, l_height )
+        l_scaledImage := Image_jcls():createImageWH_2( l_width, l_height )
         l_htmlImage := l_scaledImage
         l_canvasImage := l_htmlImage:getImage_0()
         l_canvasSurface := l_htmlImage:getCanvasSurface_1( l_canvasImage )

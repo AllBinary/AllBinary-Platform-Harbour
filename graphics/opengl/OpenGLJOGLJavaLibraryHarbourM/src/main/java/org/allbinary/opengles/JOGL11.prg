@@ -329,7 +329,7 @@ METHOD glVertexPointer_4_int_int_int_int(l_size, l_type, l_stride, l_offset) CLA
 
 
 METHOD glColorPointer_4_int_int_int_Buffer(a1, a2, a3, a4) CLASS JOGL11
-    RETURN ::JOGL10:glColorPointer_4(a1, a2, a3, a4)
+    RETURN __objSendMsg( ::JOGL10, "glColorPointer_4", a1, a2, a3, a4 )
 
 METHOD glColorPointer_4(a1, a2, a3, a4) CLASS JOGL11
     IF JR_IsInt(a1) .AND. JR_IsInt(a2) .AND. JR_IsInt(a3) .AND. JR_IsInt(a4)
@@ -341,7 +341,7 @@ METHOD glColorPointer_4(a1, a2, a3, a4) CLASS JOGL11
     RETURN ::glColorPointer_4_int_int_int_int(a1, a2, a3, a4)
 
 METHOD glDrawElements_4_int_int_int_Buffer(a1, a2, a3, a4) CLASS JOGL11
-    RETURN ::JOGL10:glDrawElements_4(a1, a2, a3, a4)
+    RETURN __objSendMsg( ::JOGL10, "glDrawElements_4", a1, a2, a3, a4 )
 
 METHOD glDrawElements_4(a1, a2, a3, a4) CLASS JOGL11
     IF JR_IsInt(a1) .AND. JR_IsInt(a2) .AND. JR_IsInt(a3) .AND. JR_IsInt(a4)
@@ -353,7 +353,7 @@ METHOD glDrawElements_4(a1, a2, a3, a4) CLASS JOGL11
     RETURN ::glDrawElements_4_int_int_int_int(a1, a2, a3, a4)
 
 METHOD glNormalPointer_3_int_int_Buffer(a1, a2, a3) CLASS JOGL11
-    RETURN ::JOGL10:glNormalPointer_3(a1, a2, a3)
+    RETURN __objSendMsg( ::JOGL10, "glNormalPointer_3", a1, a2, a3 )
 
 METHOD glNormalPointer_3(a1, a2, a3) CLASS JOGL11
     IF JR_IsInt(a1) .AND. JR_IsInt(a2) .AND. JR_IsInt(a3)
@@ -365,7 +365,7 @@ METHOD glNormalPointer_3(a1, a2, a3) CLASS JOGL11
     RETURN ::glNormalPointer_3_int_int_int(a1, a2, a3)
 
 METHOD glTexCoordPointer_4_int_int_int_Buffer(a1, a2, a3, a4) CLASS JOGL11
-    RETURN ::JOGL10:glTexCoordPointer_4(a1, a2, a3, a4)
+    RETURN __objSendMsg( ::JOGL10, "glTexCoordPointer_4", a1, a2, a3, a4 )
 
 METHOD glTexCoordPointer_4(a1, a2, a3, a4) CLASS JOGL11
     IF JR_IsInt(a1) .AND. JR_IsInt(a2) .AND. JR_IsInt(a3) .AND. JR_IsInt(a4)
@@ -377,7 +377,7 @@ METHOD glTexCoordPointer_4(a1, a2, a3, a4) CLASS JOGL11
     RETURN ::glTexCoordPointer_4_int_int_int_int(a1, a2, a3, a4)
 
 METHOD glVertexPointer_4_int_int_int_Buffer(a1, a2, a3, a4) CLASS JOGL11
-    RETURN ::JOGL10:glVertexPointer_4(a1, a2, a3, a4)
+    RETURN __objSendMsg( ::JOGL10, "glVertexPointer_4", a1, a2, a3, a4 )
 
 METHOD glVertexPointer_4(a1, a2, a3, a4) CLASS JOGL11
     IF JR_IsInt(a1) .AND. JR_IsInt(a2) .AND. JR_IsInt(a3) .AND. JR_IsInt(a4)

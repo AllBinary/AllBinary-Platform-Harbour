@@ -65,7 +65,7 @@ METHOD removeElement_1(l_obj) CLASS ABStack
 
 
 METHOD push_1_Any(a1) CLASS ABStack
-    RETURN ::Stack:push_1(a1)
+    RETURN __objSendMsg( ::Stack, "push_1", a1 )
 
 METHOD push_1(a1) CLASS ABStack
     RETURN ::push_1_E(a1)

@@ -292,10 +292,10 @@ METHOD set_1_GL(l_gl) CLASS WeaponLayer
 
 
 METHOD set_1_CombatProperties(a1) CLASS WeaponLayer
-    RETURN ::MultiPlayerGameLayer:set_1_CombatProperties(a1)
+    RETURN __objSendMsg( ::MultiPlayerGameLayer, "set_1_CombatProperties", a1 )
 
 METHOD set_1_CombatUpdatePlayer(a1) CLASS WeaponLayer
-    RETURN ::MultiPlayerGameLayer:set_1_CombatUpdatePlayer(a1)
+    RETURN __objSendMsg( ::MultiPlayerGameLayer, "set_1_CombatUpdatePlayer", a1 )
 
 METHOD set_1(a1) CLASS WeaponLayer
     IF JR_IsA(a1, "CombatProperties")

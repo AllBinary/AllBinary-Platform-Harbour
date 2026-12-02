@@ -179,7 +179,7 @@ METHOD run_1_Any(l_renderer) CLASS SWTJOGLProcessor_SWTJOGLProcesso_ae26eb3d71
 
 
 METHOD jm3(a1) CLASS SWTJOGLProcessor_SWTJOGLProcesso_ae26eb3d71
-    RETURN ::GLHolder:run_1_AllBinaryRendererBase2(a1)
+    RETURN __objSendMsg( ::GLHolder, "run_1_AllBinaryRendererBase2", a1 )
 
 METHOD run_1(a1) CLASS SWTJOGLProcessor_SWTJOGLProcesso_ae26eb3d71
     IF JR_IsA(a1, "AllBinaryRendererBase2")

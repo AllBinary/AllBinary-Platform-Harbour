@@ -76,7 +76,7 @@ METHOD isValid_1_Any(l_graphPath) CLASS PathFinderGraphHackVisitor
 
 
 METHOD jm3(a1, a2, a3) CLASS PathFinderGraphHackVisitor
-    RETURN ::BasePathFinderGraphVisitor:visit_3_SimpleWeightedGraph_Basi_1b5fef67c0(a1, a2, a3)
+    RETURN __objSendMsg( ::BasePathFinderGraphVisitor, "visit_3_SimpleWeightedGraph_Basi_1b5fef67c0", a1, a2, a3 )
 
 METHOD visit_3(a1, a2, a3) CLASS PathFinderGraphHackVisitor
     IF JR_IsA(a1, "SimpleWeightedGraph") .AND. JR_IsA(a2, "BasicArrayList") .AND. JR_IsA(a3, "BasicArrayList")
@@ -88,7 +88,7 @@ METHOD visit_3(a1, a2, a3) CLASS PathFinderGraphHackVisitor
     RETURN ::visit_3_SimpleWeightedGraph_Basi_1b5fef67c0(a1, a2, a3)
 
 METHOD isValid_1_GraphPath(a1) CLASS PathFinderGraphHackVisitor
-    RETURN ::BasePathFinderGraphVisitor:isValid_1_GraphPath(a1)
+    RETURN __objSendMsg( ::BasePathFinderGraphVisitor, "isValid_1_GraphPath", a1 )
 
 METHOD isValid_1(a1) CLASS PathFinderGraphHackVisitor
     IF JR_IsA(a1, "GraphPath")

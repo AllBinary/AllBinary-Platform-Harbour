@@ -141,7 +141,7 @@ METHOD getFontBitmap_3(l_filename, l_cellSize, l_basicColor) CLASS TrueTypeFontU
         l_cellsPerRow5 := ( Self:f_CELLS_PER_ROW * 5 )
         l_cellsPerRow6 := ( Self:f_CELLS_PER_ROW * 6 )
         l_cellsPerRow7 := ( Self:f_CELLS_PER_ROW * 7 )
-        l_image := Image_jcls():createImage_2( ::f_textureSize, ::f_textureSize )
+        l_image := Image_jcls():createImageWH_2( ::f_textureSize, ::f_textureSize )
         l_graphics := l_image:getGraphics_0()
         l_graphics:setColor_1( l_basicColor:intValue_0() )
         l_biggestHeight := 0

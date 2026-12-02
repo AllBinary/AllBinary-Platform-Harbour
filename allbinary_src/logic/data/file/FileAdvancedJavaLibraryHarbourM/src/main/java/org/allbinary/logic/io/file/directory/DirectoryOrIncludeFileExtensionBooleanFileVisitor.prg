@@ -59,7 +59,7 @@ METHOD visit_1_AbFile(l_file) CLASS DirectoryOrIncludeFileExtensionB_b9132963b0
 
 
 METHOD visit_1_Any(a1) CLASS DirectoryOrIncludeFileExtensionB_b9132963b0
-    RETURN ::IncludeFileExtensionsBooleanFileVisitor:visit_1_Any(a1)
+    RETURN __objSendMsg( ::IncludeFileExtensionsBooleanFileVisitor, "visit_1_Any", a1 )
 
 METHOD visit_1(a1) CLASS DirectoryOrIncludeFileExtensionB_b9132963b0
     IF JR_IsA(a1, "AbFile")

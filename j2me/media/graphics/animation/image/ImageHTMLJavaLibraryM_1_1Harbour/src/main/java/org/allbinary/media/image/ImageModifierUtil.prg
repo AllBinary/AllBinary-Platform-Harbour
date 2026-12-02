@@ -134,7 +134,7 @@ METHOD handleImage_3(l_imageArray, l_index, l_image) CLASS ImageModifierUtil
 METHOD copy_4(l_imageArray, l_index, l_image, l_image3) CLASS ImageModifierUtil
    LOCAL l_image2, l_graphics, jvcN80625, l_e
         BEGIN SEQUENCE WITH {| e | Break( e ) }
-            l_image2 := Image_jcls():createImage_2( l_image3:width_0(), l_image3:height_0() )
+            l_image2 := Image_jcls():createImageWH_2( l_image3:width_0(), l_image3:height_0() )
             l_graphics := l_image2:getGraphics_0()
             l_graphics:drawImage_4( l_image, 0, 0, Anchor_jcls():f_TOP_LEFT )
             l_imageArray[ l_index + 1 ] := l_image2

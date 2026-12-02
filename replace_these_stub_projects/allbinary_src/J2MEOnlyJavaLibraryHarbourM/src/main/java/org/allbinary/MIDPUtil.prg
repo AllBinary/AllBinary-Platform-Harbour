@@ -45,23 +45,23 @@ METHOD getInstance_0() CLASS MIDPUtil_jstatics
 
     
 METHOD createImageWH_2(l_width, l_height) CLASS MIDPUtil
-        RETURN Image_jcls():createImage_2( l_width, l_height )
+        RETURN Image_jcls():createImageWH_2( l_width, l_height )
 
     
 METHOD createImageFromByteArray_3(l_imageData, l_imageOffset, l_imageLength) CLASS MIDPUtil
-        RETURN Image_jcls():createImage_3( l_imageData, l_imageOffset, l_imageLength )
+        RETURN Image_jcls():createImageFromByteArray_3( l_imageData, l_imageOffset, l_imageLength )
 
     
 METHOD createImageFromInputStream_1(l_inputStream) CLASS MIDPUtil
-        RETURN Image_jcls():createImage_1( l_inputStream )
+        RETURN Image_jcls():createImageFromInputStream_1( l_inputStream )
 
     
 METHOD createPlayerFromInputStream_2(l_inputStream, l_type) CLASS MIDPUtil
-        RETURN Manager_jcls():createPlayer_2( l_inputStream, l_type )
+        RETURN Manager_jcls():createPlayerFromInputStream_2( l_inputStream, l_type )
 
     
 METHOD appendItem_2(l_form, l_item) CLASS MIDPUtil
-        RETURN l_form:append_1( l_item )
+        RETURN l_form:appendItem_1( l_item )
 
 
 
