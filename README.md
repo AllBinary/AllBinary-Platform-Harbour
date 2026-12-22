@@ -26,3 +26,15 @@ Travis Berthelot travisberthelot@allbinary.com
 ## Instructions
 
 Use the instructions from https://github.com/AllBinary/AllBinary-Platform
+
+<!-- polyglot-cards -->
+## Language Honors
+
+<a href="https://github.com/AllBinary/LanguageCreators/blob/main/AntonioLinares_Harbour.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/AntonioLinares_Harbour.png" width="400" alt="Antonio Linares — Harbour"></a>
+
+### Also in 1999
+
+Harbour began the year the W3C published [XSLT 1.0](https://www.w3.org/TR/1999/REC-xslt-19991116/).
+
+<a href="https://github.com/AllBinary/LanguageCreators/blob/main/JamesClark_XSLT.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/JamesClark_XSLT.png" width="400" alt="James Clark — XSLT"></a>
+<!-- /polyglot-cards -->
